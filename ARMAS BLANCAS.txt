@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lesiones por arma blanca – Ruta forense</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #11111b;
+      --bg-soft: #191927;
+      --accent: #ff5678;
+      --accent-soft: rgba(255, 86, 120, 0.14);
+      --accent-alt: #45e0a8;
+      --text-main: #f8f8ff;
+      --text-muted: #b2b5d6;
+      --card: #1f1f30;
+      --border: rgba(255, 255, 255, 0.12);
+      --radius: 18px;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 86, 120, 0.18), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(69, 224, 168, 0.18), transparent 55%),
+        var(--bg);
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* BOTONES GENÉRICOS */
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 7px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #ff5678, #ff1b5a);
+      color: #12040a;
+      border-color: rgba(255, 255, 255, 0.25);
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    /* PORTADA / COVER (splash) */
+
+    .splash {
+      width: 100%;
+      max-width: 1100px;
+      background: linear-gradient(135deg, #181826, #0f0f19);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 24px 24px 20px;
+      margin-bottom: 16px;
+    }
+
+    .splash-title {
+      margin: 0 0 6px;
+      font-size: 1.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .splash-sub {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 600px;
+    }
+
+    .splash-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .splash-form {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .splash-form label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .splash-form input {
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--text-main);
+      font-size: 0.8rem;
+    }
+
+    .splash-form input::placeholder {
+      color: #777b9e;
+      font-size: 0.75rem;
+    }
+
+    .splash-btn {
+      margin-top: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #ff5678, #ff1b5a);
+      color: #12040a;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .splash-btn:hover {
+      box-shadow: 0 0 15px rgba(255, 86, 120, 0.6);
+    }
+
+    /* CONTENIDO PRINCIPAL */
+
+    .page {
+      width: 100%;
+      max-width: 1100px;
+      background: linear-gradient(135deg, #151520, #10101a);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px 22px 26px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .title-block p {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      max-width: 520px;
+      font-size: 0.9rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+
+    .tag span {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 9px rgba(255, 86, 120, 0.7);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    section {
+      background: var(--bg-soft);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 14px 16px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    section h2 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-alt);
+    }
+
+    section p {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.18);
+      margin-bottom: 6px;
+    }
+
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .type-card {
+      background: radial-gradient(circle at 0 0, var(--accent-soft), transparent 60%) var(--card);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 10px 12px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, border-color 0.12s ease-out;
+    }
+
+    .type-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6);
+      border-color: rgba(255, 86, 120, 0.7);
+    }
+
+    .type-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .type-main {
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    .type-extra {
+      font-size: 0.75rem;
+      color: var(--accent-alt);
+      opacity: 0.9;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 6px 0 0;
+      padding-left: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .checklist li {
+      margin-bottom: 4px;
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .checklist li::before {
+      content: "✦";
+      color: var(--accent-alt);
+      font-size: 0.7rem;
+      margin-top: 2px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .flow-step {
+      border-radius: 12px;
+      background: rgba(8, 8, 16, 0.9);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      padding: 7px 9px;
+      font-size: 0.78rem;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .flow-step strong {
+      color: var(--accent);
+      font-size: 0.78rem;
+    }
+
+    .flow-step span.num {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      margin-right: 4px;
+    }
+
+    .sem {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+    }
+
+    .sem-card {
+      border-radius: 10px;
+      padding: 6px 7px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .sem-card h3 {
+      margin: 0 0 4px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .sem-card ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .sem-card li {
+      margin-bottom: 2px;
+    }
+
+    .sem-accidental h3 { color: #46d0ff; }
+    .sem-suicida h3 { color: #ffc857; }
+    .sem-homicida h3 { color: #ff5678; }
+
+    .img-panel {
+      margin-top: 10px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0c0c14;
+    }
+
+    .img-panel img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .img-caption {
+      padding: 6px 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: #141421;
+    }
+
+    .tip {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-radius: 10px;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      padding: 6px 7px;
+    }
+
+    .type-card.active {
+      border-color: var(--accent-alt);
+      box-shadow: 0 0 18px rgba(69, 224, 168, 0.4);
+    }
+
+    /* QUIZ */
+
+    .quiz {
+      margin-top: 6px;
+      background: #12121f;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .quiz-title {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .quiz-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .quiz-counter {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.75rem;
+    }
+
+    .quiz-question {
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 6px;
+    }
+
+    .quiz-option {
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 9px;
+      font-size: 0.85rem;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      transition: background 0.1s ease-out, border-color 0.1s ease-out, transform 0.06s ease-out;
+      color: var(--text-main);
+    }
+
+    .quiz-option span.key {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-option:hover {
+      background: rgba(255, 255, 255, 0.20);
+      transform: translateY(-1px);
+    }
+
+    .quiz-option.correct {
+      border-color: #45e0a8;
+      background: rgba(69, 224, 168, 0.28);
+    }
+
+    .quiz-option.incorrect {
+      border-color: #ff5678;
+      background: rgba(255, 86, 120, 0.28);
+    }
+
+    .quiz-feedback {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-feedback strong.correct { color: #45e0a8; }
+    .quiz-feedback strong.incorrect { color: #ff5678; }
+
+    .quiz-actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .quiz-score {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-final {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-final strong { color: var(--accent-alt); }
+
+    /* CERTIFICADO (pantalla) */
+
+    .certificate {
+      background: #181826;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      margin-top: 15px;
+    }
+
+    .certificate h3 {
+      margin: 0 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .cert-footer {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* ==== ESTILO SOLO PARA IMPRIMIR EL CERTIFICADO ==== */
+
+    @media print {
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+
+      /* Ocultamos todo lo que no sea el certificado */
+      .splash,
+      header,
+      main,
+      .quiz-header,
+      .quiz-body > *:not(#certificate) {
+        display: none !important;
+      }
+
+      #certificate {
+        display: block !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        border: 2px solid #222222 !important;
+        max-width: 18cm;
+        margin: 2cm auto;
+        padding: 2cm;
+        font-family: "Georgia", "Times New Roman", serif;
+      }
+
+      #certificate h3 {
+        text-align: center;
+        font-size: 20pt;
+        margin-top: 0;
+        margin-bottom: 18px;
+        letter-spacing: 0.18em;
+      }
+
+      #certificate p {
+        font-size: 12pt;
+        margin: 6px 0;
+        text-align: left;
+      }
+
+      .cert-footer {
+        margin-top: 18px;
+        font-size: 11pt;
+        text-align: right;
+      }
+
+      button,
+      .btn,
+      .btn-accent {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="splash" id="splash">
+    <div class="splash-card">
+      <div class="tag" style="margin-bottom:10px;"><span></span> Módulo interactivo de medicina legal</div>
+      <h1 class="splash-title">LESIONES POR ARMA BLANCA</h1>
+      <p class="splash-sub">
+        Mapa visual + test interactivo para repasar los conceptos básicos de medicina legal y ciencias forenses.
+      </p>
+
+      <div class="splash-meta">
+        <p><strong>Alumno/a:</strong> <span id="splash-alumno">[Nombre del alumno/a]</span></p>
+        <p><strong>Curso / grupo:</strong> <span id="splash-curso">[Curso / grupo]</span><br>
+          <strong>Unidad:</strong> Lesiones por arma blanca</p>
+        <p style="margin-top:6px;">Actualización: <span id="splash-date"></span></p>
+      </div>
+
+      <!-- Formulario para que cada alumno ponga sus datos -->
+      <div class="splash-form">
+        <label>
+          Nombre del alumno/a
+          <input id="input-alumno" type="text" placeholder="Ej: Nº47 Sc 2ºB USAL">
+        </label>
+        <label>
+          Curso / grupo
+          <input id="input-curso" type="text" placeholder="Ej: MEDICINA LEGAL">
+        </label>
+      </div>
+
+      <button class="splash-btn" id="splash-enter">Entrar al módulo</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <header>
+      <div class="title-block">
+        <h1>Lesiones por arma blanca</h1>
+        <p>
+          Hoja, punta y fuerza dejan una huella distinta. Esta ficha te guía para reconocer
+          el tipo de lesión, el arma probable y la orientación médico-legal básica.
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+        <div class="tag"><span></span> Ficha rápida / Medicina legal</div>
+      </div>
+    </header>
+
+    <main>
+      <!-- COLUMNA IZQUIERDA -->
+      <section>
+        <span class="badge">Paso 1 · Qué estoy viendo</span>
+        <h2>Tipos básicos de armas blancas y huellas</h2>
+        <p>Pulsa sobre cada tarjeta para remarcar la que estés estudiando.</p>
+
+        <div class="types-grid">
+          <div class="type-card" data-type="punzante">
+            <div class="type-title">
+              <span>PUNZANTES</span>
+              <span class="pill">Profundidad &gt; longitud</span>
+            </div>
+            <div class="type-main">
+              Orificio pequeño y profundo, a modo de punto u “ojal”. Predomina la
+              penetración sobre la sección.
+            </div>
+            <div class="type-extra">
+              Ejemplos: punzón, destornillador, picahielo, aguja gruesa.
+            </div>
+          </div>
+
+          <div class="type-card" data-type="cortante">
+            <div class="type-title">
+              <span>CORTANTES</span>
+              <span class="pill">Longitud &gt; profundidad</span>
+            </div>
+            <div class="type-main">
+              Heridas lineales de bordes netos, con “colas” que orientan la dirección del corte.
+            </div>
+            <div class="type-extra">
+              Ejemplos: cuchillo de cocina, bisturí, vidrio, cuchilla.
+            </div>
+          </div>
+
+          <div class="type-card" data-type="corto-punzante">
+            <div class="type-title">
+              <span>CORTO-PUNZANTES</span>
+              <span class="pill">Penetración + sección</span>
+            </div>
+            <div class="type-main">
+              Orificio en “ojal” (a veces estrella), con trayecto profundo y bordes afilados.
+            </div>
+            <div class="type-extra">
+              Ejemplos: navaja, puñal, cuchillo de hoja estrecha.
+            </div>
+          </div>
+
+          <div class="type-card" data-type="corto-contundente">
+            <div class="type-title">
+              <span>CORTO-CONTUNDENTES</span>
+              <span class="pill">Corte + contusión</span>
+            </div>
+            <div class="type-main">
+              Sección de tejidos con bordes irregulares, aplastamiento y posible lesión ósea.
+            </div>
+            <div class="type-extra">
+              Ejemplos: hacha, machete pesado, azada.
+            </div>
+          </div>
+        </div>
+
+        <ul class="checklist">
+          <li>¿Predomina la <strong>longitud</strong> o la <strong>profundidad</strong>?</li>
+          <li>¿Los bordes son <strong>nítidos</strong> o <strong>irregulares / machacados</strong>?</li>
+          <li>¿Hay <strong>colas</strong> o prolongaciones que señalen la dirección del instrumento?</li>
+          <li>¿Existen <strong>heridas de defensa</strong> en manos y antebrazos?</li>
+        </ul>
+      </section>
+
+      <!-- COLUMNA DERECHA -->
+      <section>
+        <span class="badge">Paso 2 · Interpretación médico-legal</span>
+        <h2>Ruta forense de la lesión</h2>
+        <p>Del aspecto de la herida a la historia que cuenta.</p>
+
+        <div class="flow">
+          <div class="flow-step">
+            <span class="num">1</span>
+            <div><strong>Diagnóstico vital</strong><br>
+              Retracción de bordes, hemorragia / coágulos, infiltración en tejidos ⇒ lesión en vida.
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="num">2</span>
+            <div><strong>Arma probable</strong><br>
+              Tipo (punzante, cortante, etc.), anchura del orificio, profundidad del trayecto, signos de contusión.
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="num">3</span>
+            <div><strong>Posición víctima-agresor</strong><br>
+              Localización de la herida, dirección, número de lesiones y presencia de defensas.
+            </div>
+          </div>
+        </div>
+
+        <div class="sem">
+          <div class="sem-card sem-accidental">
+            <h3>Accidental</h3>
+            <ul>
+              <li>Pocas heridas.</li>
+              <li>Trayectos compatibles con la actividad.</li>
+              <li>Contexto claro de accidente doméstico/laboral.</li>
+            </ul>
+          </div>
+          <div class="sem-card sem-suicida">
+            <h3>Suicida</h3>
+            <ul>
+              <li>Zonas accesibles (cuello, muñecas, precordio).</li>
+              <li>Heridas de tanteo cercanas.</li>
+              <li>Generalmente ausencia de defensas.</li>
+            </ul>
+          </div>
+          <div class="sem-card sem-homicida">
+            <h3>Homicida</h3>
+            <ul>
+              <li>Múltiples heridas, a veces por la espalda.</li>
+              <li>Heridas de defensa en manos / antebrazos.</li>
+              <li>Combinación de zonas vitales y no vitales.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="img-panel">
+          <img src="heridas-arma-blanca.png" alt="Cuadro de tipos de heridas por arma blanca">
+          <div class="img-caption">
+            Esquema visual de lesiones por arma blanca.  
+            Utilízalo junto al test para repasar los conceptos clave.
+          </div>
+        </div>
+
+        <div class="tip">
+          💡 CONSEJO DOCENTE: utiliza esta página como ficha de repaso.  
+          Pide al alumnado que señale un tipo de lesión y explique:<br>
+          1) arma probable · 2) posible mecanismo · 3) etiología más verosímil.
+        </div>
+      </section>
+    </main>
+
+    <!-- TEST INTERACTIVO -->
+    <section class="quiz">
+      <div class="quiz-header">
+        <h2 class="quiz-title">Test interactivo: ¿Qué sabes de las lesiones por arma blanca?</h2>
+        <div class="quiz-meta">
+          <span class="quiz-counter" id="quiz-counter">Pregunta 1 / 20</span>
+          <span id="quiz-score-mini">Puntuación: 0</span>
+        </div>
+      </div>
+
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;margin-bottom:8px;">
+        Responde a las preguntas tipo test. Cada vez que juegues, el orden de las preguntas y de las opciones cambia.
+      </p>
+
+      <div class="quiz-body">
+        <div class="quiz-question" id="quiz-question">
+          Cargando pregunta...
+        </div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+
+        <div class="quiz-actions">
+          <div class="quiz-score" id="quiz-score"></div>
+          <button class="btn btn-accent" id="quiz-next">Siguiente pregunta ▷</button>
+          <button class="btn" id="quiz-restart" style="display:none;">Reiniciar test ↺</button>
+        </div>
+
+        <div class="quiz-final" id="quiz-final" style="display:none;"></div>
+
+        <div id="certificate" class="certificate" style="display:none;">
+          <h3>CERTIFICADO DE APROVECHAMIENTO</h3>
+          <p><strong>Alumno/a:</strong> <span id="cert-student">[Nombre del alumno/a]</span></p>
+          <p><strong>Curso:</strong> <span id="cert-course">[Curso / grupo]</span></p>
+          <p><strong>Unidad didáctica:</strong> Lesiones por arma blanca</p>
+          <p><strong>Resultado:</strong> <span id="cert-result"></span></p>
+          <p><strong>Calificación:</strong> <span id="cert-grade"></span></p>
+          <p class="cert-footer">Fecha de realización: <span id="cert-date"></span></p>
+        </div>
+
+        <button onclick="printCertificate()" class="btn btn-accent" style="margin-top:15px;">
+          🖨️ Imprimir certificado
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Resaltar tarjeta seleccionada
+    document.querySelectorAll(".type-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".type-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+      });
+    });
+
+    // Banco de preguntas
+    const questions = [
+      {
+        text: "En una herida por arma blanca donde la profundidad es claramente mayor que la longitud del orificio de entrada, ¿qué tipo de instrumento es más probable?",
+        options: [
+          "Arma punzante (punzón, picahielo)",
+          "Arma cortante (cuchillo de cocina)",
+          "Arma corto-contundente (hacha, machete pesado)"
+        ],
+        correct: 0,
+        explanation: "En las armas punzantes predomina la penetración: la profundidad supera a la longitud visible de la herida."
+      },
+      {
+        text: "Las \"colas\" en una herida lineal orientan la dirección del corte. ¿Con qué tipo de arma se asocian de forma típica?",
+        options: [
+          "Armas corto-contundentes",
+          "Armas cortantes",
+          "Armas punzantes"
+        ],
+        correct: 1,
+        explanation: "Las heridas cortantes, producidas por filos, suelen presentar colas que indican el sentido del deslizamiento."
+      },
+      {
+        text: "Una herida con bordes irregulares, gran profundidad y signos de contusión y laceración de los tejidos sugiere:",
+        options: [
+          "Arma corto-contundente",
+          "Arma cortante",
+          "Arma punzante"
+        ],
+        correct: 0,
+        explanation: "El componente contundente (hacha, machete pesado) produce bordes irregulares y gran destrucción tisular."
+      },
+      {
+        text: "El típico orificio en forma de \"ojal\" con extremos agudos, correspondiente a penetración + sección, se asocia a:",
+        options: [
+          "Armas cortantes",
+          "Armas corto-punzantes (navaja, puñal)",
+          "Armas contundentes puras"
+        ],
+        correct: 1,
+        explanation: "Las armas corto-punzantes combinan corte y penetración, generando orificios en ojal."
+      },
+      {
+        text: "¿Dónde es más frecuente encontrar heridas de defensa en agresiones con arma blanca?",
+        options: [
+          "En la región lumbar",
+          "En manos y antebrazos",
+          "En la planta de los pies"
+        ],
+        correct: 1,
+        explanation: "El sujeto tiende a protegerse con las manos y brazos, donde aparecen cortes y pinchazos defensivos."
+      },
+      {
+        text: "Un patrón de múltiples heridas por arma blanca, algunas por la espalda y con claras heridas de defensa, orienta principalmente hacia:",
+        options: [
+          "Etiología suicida",
+          "Etiología accidental",
+          "Etiología homicida"
+        ],
+        correct: 2,
+        explanation: "La combinación de múltiples lesiones, zonas no accesibles y defensa es típica de agresión homicida."
+      },
+      {
+        text: "Las heridas lineales, de bordes nítidos y regulares, con predominio de la longitud sobre la profundidad se producen habitualmente por:",
+        options: [
+          "Instrumentos cortantes",
+          "Instrumentos punzantes",
+          "Instrumentos contundentes"
+        ],
+        correct: 0,
+        explanation: "Son las clásicas heridas incisas producidas por cuchillos, bisturís o cristales."
+      },
+      {
+        text: "En un posible suicidio por arma blanca en muñecas, es característico encontrar:",
+        options: [
+          "Heridas de tanteo o prueba, superficiales y cercanas entre sí",
+          "Heridas únicas, profundas y en la espalda",
+          "Heridas en manos y antebrazos compatibles con defensa"
+        ],
+        correct: 0,
+        explanation: "Las lesiones suicidas suelen acompañarse de cortes de tanteo y localizaciones accesibles al sujeto."
+      },
+      {
+        text: "¿Qué dato anatómico de la herida ayuda a estimar la anchura aproximada del arma?",
+        options: [
+          "La longitud de la cola",
+          "La anchura del orificio de entrada",
+          "La presencia de coágulos"
+        ],
+        correct: 1,
+        explanation: "La anchura del orificio, especialmente si la penetración es perpendicular, orienta sobre la anchura del filo o punta."
+      },
+      {
+        text: "Una lesión profunda, con bordes nítidos pero con trayecto que alcanza órganos internos, corresponde mejor a:",
+        options: [
+          "Arma corto-punzante",
+          "Arma contundente",
+          "Arma cortante superficial"
+        ],
+        correct: 0,
+        explanation: "La combinación de borde afilado y trayecto profundo es típica de las armas corto-punzantes."
+      },
+      {
+        text: "La presencia de coágulos e infiltración hemorrágica en los tejidos indica:",
+        options: [
+          "Lesión post-mortem",
+          "Lesión producida en vida",
+          "Lesión artificial sobre un cadáver conservado"
+        ],
+        correct: 1,
+        explanation: "Coágulos y hemorragia infiltrada son signos de vitalidad: la lesión se produjo en vida."
+      },
+      {
+        text: "Una herida incisa con bordes muy limpios y sin contusión alrededor es típica de:",
+        options: [
+          "Un arma punzante",
+          "Un arma cortante bien afilada",
+          "Un objeto contundente romo"
+        ],
+        correct: 1,
+        explanation: "Las armas cortantes dejan bordes limpios y bien definidos, sin aplastamiento."
+      },
+      {
+        text: "¿Qué tipo de herida suele producir más hemorragia externa visible?",
+        options: [
+          "Herida cortante extensa y superficial",
+          "Herida punzante pequeña",
+          "Herida contusa cerrada"
+        ],
+        correct: 0,
+        explanation: "Las heridas cortantes largas afectan más vasos superficiales y sangran de forma llamativa."
+      },
+      {
+        text: "Múltiples heridas agrupadas en tórax anterior, de dirección similar y accesibles al sujeto, sugieren con más probabilidad:",
+        options: [
+          "Accidente",
+          "Suicidio",
+          "Homicidio"
+        ],
+        correct: 1,
+        explanation: "En el suicidio suele haber varias heridas de tanteo y lesiones en zonas accesibles como precordio."
+      },
+      {
+        text: "La ausencia de heridas de defensa en manos y antebrazos en una muerte por arma blanca:",
+        options: [
+          "Descarta el homicidio",
+          "Puede ser compatible con suicidio",
+          "Obliga a pensar en accidente"
+        ],
+        correct: 1,
+        explanation: "La ausencia de defensas puede observarse en suicidios o en víctimas sorprendidas; no descarta homicidio."
+      },
+      {
+        text: "Una herida perforante que atraviesa completamente una extremidad, con orificio de entrada y de salida, es más propia de:",
+        options: [
+          "Arma corto-contundente",
+          "Arma punzante de gran longitud",
+          "Arma cortante superficial"
+        ],
+        correct: 1,
+        explanation: "Las armas punzantes largas pueden producir trayectos perforantes con orificio de salida."
+      },
+      {
+        text: "En lesiones por arma blanca, la localización en cuello, muñecas y región precordial se considera:",
+        options: [
+          "Zonas típicas de accidente",
+          "Zonas de elección en conductas suicidas",
+          "Zonas sin relevancia médico-legal"
+        ],
+        correct: 1,
+        explanation: "Estas localizaciones son clásicas en lesiones suicidas por arma blanca."
+      },
+      {
+        text: "Las heridas contuso-cortantes suelen deberse a:",
+        options: [
+          "Instrumentos de filo muy fino",
+          "Instrumentos pesados con borde cortante (hacha, machete)",
+          "Instrumentos punzantes muy estrechos"
+        ],
+        correct: 1,
+        explanation: "El peso y el filo combinados producen corte con contusión y gran destrucción tisular."
+      },
+      {
+        text: "La orientación de la \"cola\" en una herida cortante informa sobre:",
+        options: [
+          "La velocidad del golpe",
+          "La dirección del deslizamiento del arma",
+          "La longitud total del arma"
+        ],
+        correct: 1,
+        explanation: "La cola marca el sentido en el que el filo se ha deslizado sobre la piel."
+      },
+      {
+        text: "Se observa una única herida profunda en región escapular (espalda), sin heridas de tanteo ni defensas. Esto orienta más hacia:",
+        options: [
+          "Agresión sorpresiva (homicida)",
+          "Suicidio",
+          "Accidente doméstico"
+        ],
+        correct: 0,
+        explanation: "Las heridas por la espalda sin defensas suelen corresponder a agresiones por sorpresa."
+      }
+    ];
+
+    // Barajar array (Fisher–Yates)
+    function shuffle(array) {
+      const arr = array.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    let quizQuestions = shuffle(questions).slice(0, 20);
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    const qCounter = document.getElementById("quiz-counter");
+    const qScoreMini = document.getElementById("quiz-score-mini");
+    const qScore = document.getElementById("quiz-score");
+    const qQuestion = document.getElementById("quiz-question");
+    const qOptions = document.getElementById("quiz-options");
+    const qFeedback = document.getElementById("quiz-feedback");
+    const btnNext = document.getElementById("quiz-next");
+    const btnRestart = document.getElementById("quiz-restart");
+    const qFinal = document.getElementById("quiz-final");
+
+    const inputAlumno = document.getElementById("input-alumno");
+    const inputCurso = document.getElementById("input-curso");
+    const splashAlumno = document.getElementById("splash-alumno");
+    const splashCurso = document.getElementById("splash-curso");
+    const certStudent = document.getElementById("cert-student");
+    const certCourse = document.getElementById("cert-course");
+
+    function syncStudentData() {
+      let nombre = inputAlumno ? inputAlumno.value.trim() : "";
+      let curso = inputCurso ? inputCurso.value.trim() : "";
+
+      if (!nombre) nombre = "Alumno/a sin nombre";
+      if (!curso) curso = "Curso no especificado";
+
+      if (splashAlumno) splashAlumno.textContent = nombre;
+      if (splashCurso) splashCurso.textContent = curso;
+      if (certStudent) certStudent.textContent = nombre;
+      if (certCourse) certCourse.textContent = curso;
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const q = quizQuestions[currentIndex];
+      qCounter.textContent = `Pregunta ${currentIndex + 1} / ${quizQuestions.length}`;
+      qQuestion.textContent = q.text;
+      qFeedback.textContent = "";
+      qFinal.style.display = "none";
+
+      const letters = ["A", "B", "C", "D", "E"];
+      const optionOrder = shuffle(q.options.map((opt, idx) => ({ opt, idx })));
+
+      qOptions.innerHTML = "";
+      optionOrder.forEach((item, i) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-option";
+        btn.dataset.indexOriginal = item.idx;
+
+        const keySpan = document.createElement("span");
+        keySpan.className = "key";
+        keySpan.textContent = letters[i];
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = item.opt;
+
+        btn.appendChild(keySpan);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener("click", () => handleAnswer(btn, q));
+        qOptions.appendChild(btn);
+      });
+
+      qScore.textContent = `Aciertos: ${score} / ${quizQuestions.length}`;
+      qScoreMini.textContent = `Puntuación: ${score}`;
+      btnNext.disabled = true;
+    }
+
+    function handleAnswer(button, question) {
+      if (answered) return;
+      answered = true;
+      const selectedIndex = parseInt(button.dataset.indexOriginal, 10);
+
+      // Marcar todas
+      document.querySelectorAll(".quiz-option").forEach((btn) => {
+        const idx = parseInt(btn.dataset.indexOriginal, 10);
+        if (idx === question.correct) {
+          btn.classList.add("correct");
+        }
+      });
+
+      if (selectedIndex === question.correct) {
+        score++;
+        button.classList.add("correct");
+        qFeedback.innerHTML = `<strong class="correct">Correcto.</strong> ${question.explanation}`;
+      } else {
+        button.classList.add("incorrect");
+        qFeedback.innerHTML = `<strong class="incorrect">Incorrecto.</strong> ${question.explanation}`;
+      }
+
+      qScore.textContent = `Aciertos: ${score} / ${quizQuestions.length}`;
+      qScoreMini.textContent = `Puntuación: ${score}`;
+      btnNext.disabled = false;
+
+      if (currentIndex === quizQuestions.length - 1) {
+        btnNext.textContent = "Ver resultado final";
+      }
+    }
+
+    btnNext.addEventListener("click", () => {
+      if (!answered) return;
+      if (currentIndex < quizQuestions.length - 1) {
+        currentIndex++;
+        btnNext.textContent = "Siguiente pregunta ▷";
+        renderQuestion();
+      } else {
+        showFinalResult();
+      }
+    });
+
+    btnRestart.addEventListener("click", () => {
+      quizQuestions = shuffle(questions).slice(0, 20);
+      currentIndex = 0;
+      score = 0;
+      btnRestart.style.display = "none";
+      btnNext.style.display = "inline-flex";
+      btnNext.textContent = "Siguiente pregunta ▷";
+      renderQuestion();
+    });
+
+    function showFinalResult() {
+      // Por si han llegado sin pulsar “Entrar al módulo”
+      syncStudentData();
+
+      qFinal.style.display = "block";
+      let msg;
+      const max = quizQuestions.length;
+      const ratio = score / max;
+
+      if (ratio === 1) {
+        msg = "Perfecto. Perfil CSI total: dominas las lesiones por arma blanca.";
+      } else if (ratio >= 0.7) {
+        msg = "Muy buen nivel. Solo se te escapan algunos matices.";
+      } else if (ratio >= 0.4) {
+        msg = "Nivel medio. Revisa el esquema y vuelve a intentarlo.";
+      } else {
+        msg = "Nivel básico. Te vendrá bien repasar el mapa de lesiones con calma.";
+      }
+
+      qFinal.innerHTML = `<strong>Resultado final:</strong> ${score} / ${max} aciertos. ${msg}`;
+      btnNext.style.display = "none";
+      btnRestart.style.display = "inline-flex";
+
+      // Mostrar certificado
+      document.getElementById("certificate").style.display = "block";
+      document.getElementById("cert-result").textContent = score + " / " + max;
+      document.getElementById("cert-grade").textContent = Math.round((score / max) * 10);
+      document.getElementById("cert-date").textContent = new Date().toLocaleDateString();
+    }
+
+    function printCertificate() {
+      // Si no ha terminado el test (no aparece el certificado todavía)
+      if (document.getElementById("certificate").style.display !== "block") {
+        alert("⚠️ Debes completar primero el test para poder imprimir tu certificado.");
+        return;
+      }
+
+      window.print();
+    }
+
+    // Inicializar test al cargar
+    renderQuestion();
+
+    // Fecha en la portada
+    const splashDate = document.getElementById("splash-date");
+    if (splashDate) {
+      splashDate.textContent = new Date().toLocaleDateString();
+    }
+
+    // Botón “Entrar al módulo” → sincroniza datos + scroll suave
+    const splashEnter = document.getElementById("splash-enter");
+    if (splashEnter) {
+      splashEnter.addEventListener("click", () => {
+        syncStudentData();
+        document.querySelector(".page").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+  </script>
+</body>
+</html>
